@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>হেলথ ইনফরমেশন এন্ড ডক্টর ট্রেনিং ইনস্টিটিউট</title>
+  <meta name="description" content="প্রাথমিক চিকিৎসা শেখার বিশ্বস্ত প্রতিষ্ঠান | Student Result & Course Portal" />
+  <meta name="keywords" content="medical training institute, primary treatment course, student result" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body><!-- Header --><header class="bg-success text-white text-center p-4">
+  <h1>হেলথ ইনফরমেশন এন্ড ডক্টর ট্রেনিং ইনস্টিটিউট</h1>
+  <p class="lead">প্রাথমিক চিকিৎসা শেখার বিশ্বস্ত প্রতিষ্ঠান</p>
+</header><!-- Student Login / Result --><section class="container my-5">
+  <h3 class="mb-3">Students Login / Result Search</h3>
+  <div class="row">
+    <div class="col-md-4 mb-2">
+      <input type="text" id="name" class="form-control" placeholder="Student Name">
+    </div>
+    <div class="col-md-4 mb-2">
+      <input type="text" id="roll" class="form-control" placeholder="Roll Number">
+    </div>
+    <div class="col-md-4 mb-2">
+      <input type="text" id="course" class="form-control" placeholder="Course Name">
+    </div>
+  </div>
+  <button class="btn btn-primary mt-2" onclick="checkResult()">Search Result</button>  <div id="result" class="mt-4"></div>
+</section><!-- Student Admitted Card --><section class="container my-5">
+  <h3 class="mb-4">Students Admitted Card</h3>
+  <div id="studentCard"></div>
+</section><!-- Courses --><section class="container my-5">
+  <h3 class="mb-4">Our Courses</h3>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card p-3 mb-3">
+        <h5>Primary Treatment Course</h5>
+        <p>Duration: 6 Months</p>
+        <p>Fee: 15000৳</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-3 mb-3">
+        <h5>Medical Assistant Course</h5>
+        <p>Duration: 12 Months</p>
+        <p>Fee: 30000৳</p>
+      </div>
+    </div>
+  </div>
+</section><footer class="bg-dark text-white text-center p-3">
+  <p>© 2026 হেলথ ইনফরমেশন এন্ড ডক্টর ট্রেনিং ইনস্টিটিউট</p>
+</footer><script>
+// Demo student database (later Google Sheet দিয়ে replace করা যাবে)
+const students = [
+  {
+    name: "Rahim",
+    roll: "101",
+    course: "Primary Treatment Course",
+    result: "Pass",
+    marks: 75,
+    grade: "A",
+    father: "Abdul Karim",
+    mother: "Fatema Begum",
+    village: "Mirpur",
+    phone: "017xxxxxxxx"
+  }
+];
+
+function checkResult() {
+  const name = document.getElementById('name').value.trim();
+  const roll = document.getElementById('roll').value.trim();
+  const course = document.getElementById('course').value.trim();
+
+  const student = students.find(s => s.name === name && s.roll === roll && s.course === course);
+
+  const resultDiv = document.getElementById('result');
+  const cardDiv = document.getElementById('studentCard');
+
+  if (student) {
+    resultDiv.innerHTML = `<div class='alert alert-success'>
+      <strong>Result:</strong> ${student.result}<br>
+      <strong>Marks:</strong> ${student.marks}<br>
+      <strong>Grade:</strong> ${student.grade}
+    </div>`;
+
+    cardDiv.innerHTML = `<div class='card p-3'>
+      <p><strong>Name:</strong> ${student.name}</p>
+      <p><strong>Father's Name:</strong> ${student.father}</p>
+      <p><strong>Mother's Name:</strong> ${student.mother}</p>
+      <p><strong>Village:</strong> ${student.village}</p>
+      <p><strong>Phone:</strong> ${student.phone}</p>
+    </div>`;
+  } else {
+    resultDiv.innerHTML = "<div class='alert alert-danger'>No record found</div>";
+    cardDiv.innerHTML = "";
+  }
+}
+</script></body>
+</html>
